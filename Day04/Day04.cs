@@ -1,18 +1,22 @@
 static int Len(string barcode)
 {
-    len_loop: for (int len = 1; len <= barcode.Length; ++len)
+    grow:
+    for (char[] instructions = ['?'];
+         instructions.Length < barcode.Length;
+         instructions = [.. Enumerable.Repeat('?', instructions.Length + 1)])
     {
-        var instructions = Enumerable.Repeat('?', len).ToList();
         for (int i = 0; i < barcode.Length; ++i)
         {
-            if (barcode[i] == '?')
+            char c = barcode[i];
+            ref char slot = ref instructions[i % instructions.Length];
+            if (c == '?')
                 continue;
-            else if (instructions[i % len] == '?')
-                instructions[i % len] = barcode[i];
-            else if(instructions[i % len] != barcode[i])
-                continue len_loop;
+            else if (slot == '?')
+                slot = c;
+            else if (slot != c)
+                continue grow;
         }
-        return len;
+        return instructions.Length;
     }
     return barcode.Length;
 }
