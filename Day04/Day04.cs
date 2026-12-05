@@ -18,4 +18,4 @@ static int Len(string barcode)
 }
 
 Console.WriteLine(File.ReadLines("input.txt").Sum(Len));
-Console.WriteLine(Len(string.Join("", File.ReadAllText("input.txt").Where(ch => !char.IsWhiteSpace(ch)))));
+Console.WriteLine(Len(File.ReadAllText("input.txt").ReplaceLineEndings("")));
